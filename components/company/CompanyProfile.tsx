@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import type { Company, Student } from "@/lib/types/internship";
 import { CompanyLogo } from "./CompanyLogo";
-import { ArrowLeft, MapPin, Users, Copy, Check } from "lucide-react";
+import { ArrowLeft, MapPin, Mail, Users, Copy, Check } from "lucide-react";
 import { StudentCard } from "@/components/student/StudentCard";
 import { useState } from "react";
 
@@ -21,6 +21,7 @@ export function CompanyProfile({
   onBack,
 }: CompanyProfileProps) {
   const [addressCopied, setAddressCopied] = useState(false);
+  const [emailCopied, setEmailCopied] = useState(false);
 
   const copyAddress = async () => {
     try {
@@ -28,6 +29,19 @@ export function CompanyProfile({
         await navigator.clipboard.writeText(company.address);
         setAddressCopied(true);
         setTimeout(() => setAddressCopied(false), 2000);
+      }
+    } catch (err) {
+      console.error("Failed to copy:", err);
+    }
+  };
+
+  const copyEmail = async () => {
+    if (!company.email) return;
+    try {
+      if (typeof window !== "undefined" && navigator.clipboard) {
+        await navigator.clipboard.writeText(company.email);
+        setEmailCopied(true);
+        setTimeout(() => setEmailCopied(false), 2000);
       }
     } catch (err) {
       console.error("Failed to copy:", err);
@@ -92,6 +106,26 @@ export function CompanyProfile({
                   </div>
                   <Button size="sm" variant="ghost" onClick={copyAddress}>
                     {addressCopied ? (
+                      <Check className="w-4 h-4 text-green-500" />
+                    ) : (
+                      <Copy className="w-4 h-4" />
+                    )}
+                  </Button>
+                </div>
+              )}
+
+              {/* Company Email */}
+              {company.email && (
+                <div className="mt-3 p-4 rounded-lg bg-muted/50 flex items-start gap-3">
+                  <Mail className="w-5 h-5 text-muted-foreground flex-shrink-0 mt-0.5" />
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-medium mb-1">Email</p>
+                    <p className="text-sm text-muted-foreground break-all">
+                      {company.email}
+                    </p>
+                  </div>
+                  <Button size="sm" variant="ghost" onClick={copyEmail}>
+                    {emailCopied ? (
                       <Check className="w-4 h-4 text-green-500" />
                     ) : (
                       <Copy className="w-4 h-4" />

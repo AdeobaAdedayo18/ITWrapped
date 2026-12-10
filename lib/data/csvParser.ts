@@ -214,6 +214,7 @@ function processCSVData(data: Record<string, string>[]): Student[] {
     const phone = row["STUDENTS' GSM NO"] || row.phone || row["STUDENTS' GSM NO"] || "";
     const parentPhone = row["PARENT GSM NO."] || row.parentPhone || row["PARENT GSM NO."] || "";
     const email = row["STUDENT EMAIL"] || row.email || row["STUDENT EMAIL"] || "";
+    const companyEmail = row["COMPANY EMAIL"] || row.companyEmail || "";
 
     // Skip if no name or duplicate matricNo
     if (!name || !matricNo || seenMatricNos.has(matricNo)) {
@@ -235,6 +236,7 @@ function processCSVData(data: Record<string, string>[]): Student[] {
       companyId,
       companyName: hasInternship ? companyName.trim() : "Unassigned",
       companyAddress: companyAddress?.trim() || "",
+      companyEmail: companyEmail.trim(),
       email: email.trim(),
       phone: normalizePhone(phone),
       parentPhone: normalizePhone(parentPhone),

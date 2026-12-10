@@ -31,6 +31,7 @@ export function aggregateCompanies(students: Student[]): Company[] {
         address: student.companyAddress,
         city: extractCity(student.companyAddress),
         state: extractState(student.companyAddress),
+        email: student.companyEmail || undefined,
         internCount: 0,
         studentIds: [],
         industry: detectIndustry(student.companyName),
@@ -41,6 +42,10 @@ export function aggregateCompanies(students: Student[]): Company[] {
     const company = companyMap.get(companyId)!;
     company.internCount++;
     company.studentIds.push(student.id);
+
+    if (!company.email && student.companyEmail) {
+      company.email = student.companyEmail;
+    }
 
     // Track name variations
     if (!company.nameVariations.includes(student.companyName)) {

@@ -18,6 +18,7 @@ export interface Student {
   companyId: string; // Normalized slug
   companyName: string; // Display name
   companyAddress: string;
+  companyEmail?: string;
 
   // Contact
   email: string;
@@ -38,6 +39,7 @@ export interface Company {
   address: string;
   city: string;
   state: string;
+  email?: string;
 
   // Analytics
   internCount: number;
@@ -90,4 +92,5 @@ export interface RawCSVRow {
   "STUDENTS' GSM NO": string;
   "PARENT GSM NO.": string;
   "STUDENT EMAIL": string;
+  "COMPANY EMAIL"?: string;
 }
